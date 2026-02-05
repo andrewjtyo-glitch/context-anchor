@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"> <title>Context Anchor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="header">
+    <h2>Context Anchor</h2>
+    <span class="status-badge" id="connectionStatus">Active</span>
+  </div>
+
+  <div class="card">
+    <div class="heatmap-header">
+      <span class="label">Total Session</span>
+      <span class="value" id="tokenCount">0 tokens</span>
+    </div>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="heatmap-header" style="margin-top: 12px;">
+      <span class="label">Since Last Anchor</span>
+      <span class="value" id="deltaCount">0 tokens</span>
+    </div>
+    <div class="progress-container" style="height: 6px;">
+      <div class="progress-bar" id="deltaBar" style="width: 0%;"></div>
+    </div>
+    
+    <p class="small-text" id="healthMessage" style="margin-top: 8px;">Optimal: Context is sharp.</p>
+    
+    <button id="manualDraftBtn" class="secondary-btn" style="width: 100%; margin-top: 12px; background: #ebf8ff; color: #2b6cb0;">
+      ⚡ Generate Draft Now
+    </button>
+  </div>
+
+  <div class="card draft-card" id="draftCard" style="display: none;">
+    <h3>Draft Level 1 Log</h3>
+    <textarea id="draftText" placeholder="Waiting for summary..."></textarea>
+    <div class="button-row">
+      <button id="rejectBtn" class="secondary-btn">Discard</button>
+      <button id="approveBtn" class="primary-btn">Approve & Save</button>
+    </div>
+  </div>
+
+  <div class="card log-card">
+    <h3>Anchor Log (Current Tab)</h3>
+    <div id="anchorLogList" class="small-text">No anchors banked yet.</div>
+  </div>
+
+  <div class="footer-actions">
+    <button id="refreshBtn" class="action-btn">
+      <span class="icon">🔄</span> Refresh Session
+    </button>
+    <div class="stats-row" style="margin-top: 8px; font-size: 11px; text-align: center;">
+      <span>Saved Anchors: <b id="savedCount">0</b></span>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
